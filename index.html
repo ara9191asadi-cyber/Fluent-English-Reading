@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس ۴ زبان انگلیسی هشتم - روان‌خوانی (با صدا)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 { color: #5a3d99; font-size: 1.8rem; margin-bottom: 10px; }
+        header p { color: #666; font-size: 1rem; }
+
+        .lesson-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        .page-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .page-header h2 { color: #5a3d99; font-size: 1.4rem; }
+
+        .page-number {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .reading-text {
+            direction: ltr;
+            text-align: left;
+            background: #f8f9ff;
+            border-right: 5px solid #764ba2;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .reading-text p { margin-bottom: 18px; }
+        .reading-text p:last-child { margin-bottom: 0; }
+
+        .sentence-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .sentence-row:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .highlight:hover { background: #ffe69c; }
+
+        .highlight.playing {
+            background: #c8e6c9 !important;
+            box-shadow: 0 0 0 2px #4caf50;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.6);
+        }
+
+        .play-btn:active { transform: scale(0.95); }
+        .play-btn:disabled { opacity: 0.5; cursor: wait; }
+
+        .meaning-box {
+            direction: rtl;
+            text-align: right;
+            background: #e7f3ff;
+            border-right: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            color: #0d47a1;
+            font-size: 0.95rem;
+            min-height: 50px;
+        }
+
+        .word-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .word-chip {
+            background: #f0e6ff;
+            border: 1px solid #d1c4e9;
+            border-radius: 25px;
+            padding: 10px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .word-chip:hover {
+            background: #d1c4e9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+        }
+
+        .word-chip .en { font-weight: bold; color: #5a3d99; }
+        .word-chip .fa { color: #666; font-size: 0.85rem; direction: rtl; }
+        .word-chip .spk { font-size: 0.9rem; }
+
+        .tips-box {
+            background: #fff8e1;
+            border-right: 4px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-top: 20px;
+            color: #856404;
+            font-size: 0.95rem;
+        }
+
+        .tips-box strong { color: #5a3d99; }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .voice-status {
+            background: #f0f9ff;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-top: 15px;
+            color: #006064;
+            font-size: 0.9rem;
+            border-right: 4px solid #00acc1;
+        }
+
+        .voice-status.error {
+            background: #ffebee;
+            border-right-color: #e53935;
+            color: #b71c1c;
+        }
+
+        .voice-status.ok {
+            background: #e8f5e9;
+            border-right-color: #43a047;
+            color: #1b5e20;
+        }
+
+        @media (max-width: 600px) {
+            .page-card { padding: 20px; }
+            header h1 { font-size: 1.4rem; }
+            .reading-text { padding: 18px; font-size: 0.95rem; line-height: 2; }
+            .word-list { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+            .sentence-row { flex-direction: column; }
+            .highlight { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📚 درس ۴ زبان انگلیسی هشتم</h1>
+        <p>Lesson 4 - My Healthy Lifestyle</p>
+        <div class="lesson-badge">روان‌خوانی - صفحات ۳۴، ۳۵ و ۳۶</div>
+    </header>
+
+    <!-- وضعیت سیستم صوتی -->
+    <div class="voice-status" id="voiceStatus">
+        🔄 در حال بررسی سیستم صوتی...
+    </div>
+
+    <!-- صفحه ۳۴ -->
+    <div class="page-card">
+        <div class="page-header">
+            <h2>📖 صفحه ۳۴ - Reading</h2>
+            <span class="page-number">Page 34</span>
+        </div>
+
+        <div class="reading-text">
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="سلام! اسم من سارا است.">Hello! My name is Sara.</span>
+                <button class="play-btn" data-say="Hello! My name is Sara." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من یک دانش‌آموز هستم.">I am a student.</span>
+                <button class="play-btn" data-say="I am a student." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من در تهران زندگی می‌کنم.">I live in Tehran.</span>
+                <button class="play-btn" data-say="I live in Tehran." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من عاشق ورزش هستم.">I love sports.</span>
+                <button class="play-btn" data-say="I love sports." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="هر روز صبح ساعت ۶ بیدار می‌شوم.">Every morning, I wake up at 6 o'clock.</span>
+                <button class="play-btn" data-say="Every morning, I wake up at six o'clock." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من صبحانه سالم می‌خورم.">I eat a healthy breakfast.</span>
+                <button class="play-btn" data-say="I eat a healthy breakfast." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من نان، پنیر و شیر می‌خورم.">I eat bread, cheese, and milk.</span>
+                <button class="play-btn" data-say="I eat bread, cheese, and milk." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من هر روز به مدرسه می‌روم.">I go to school every day.</span>
+                <button class="play-btn" data-say="I go to school every day." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من در مدرسه فوتبال بازی می‌کنم.">I play football at school.</span>
+                <button class="play-btn" data-say="I play football at school." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="فوتبال ورزش مورد علاقه من است.">Football is my favorite sport.</span>
+                <button class="play-btn" data-say="Football is my favorite sport." title="پخش صدا">🔊</button>
+            </div>
+        </div>
+
+        <div class="meaning-box" id="meaning34">
+            👆 روی جمله‌های هایلایت شده کلیک کنید تا معنی فارسی را ببینید. برای شنیدن صدا روی 🔊 کلیک کنید.
+        </div>
+
+        <div class="tips-box">
+            <strong>💡 نکته روان‌خوانی:</strong> هنگام خواندن، به استرس کلمات (تکیه) دقت کنید. مثلاً کلمه <b>FAVORITE</b> روی بخش اول تأکید دارد: <b>FA</b>-vo-rite.
+        </div>
+    </div>
+
+    <!-- صفحه ۳۵ -->
+    <div class="page-card">
+        <div class="page-header">
+            <h2>📖 صفحه ۳۵ - Reading</h2>
+            <span class="page-number">Page 35</span>
+        </div>
+
+        <div class="reading-text">
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="بعد از مدرسه، من به خانه می‌روم.">After school, I go home.</span>
+                <button class="play-btn" data-say="After school, I go home." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من تکالیفم را انجام می‌دهم.">I do my homework.</span>
+                <button class="play-btn" data-say="I do my homework." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="سپس با دوستانم بازی می‌کنم.">Then I play with my friends.</span>
+                <button class="play-btn" data-say="Then I play with my friends." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من هر روز سبزیجات می‌خورم.">I eat vegetables every day.</span>
+                <button class="play-btn" data-say="I eat vegetables every day." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من سیب و موز دوست دارم.">I like apples and bananas.</span>
+                <button class="play-btn" data-say="I like apples and bananas." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من آب زیاد می‌نوشم.">I drink a lot of water.</span>
+                <button class="play-btn" data-say="I drink a lot of water." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من هرگز فست‌فود نمی‌خورم.">I never eat fast food.</span>
+                <button class="play-btn" data-say="I never eat fast food." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="چون فست‌فود سالم نیست.">Because fast food is not healthy.</span>
+                <button class="play-btn" data-say="Because fast food is not healthy." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من می‌خواهم سالم باشم.">I want to be healthy.</span>
+                <button class="play-btn" data-say="I want to be healthy." title="پخش صدا">🔊</button>
+            </div>
+        </div>
+
+        <div class="meaning-box" id="meaning35">
+            👆 روی جمله‌های هایلایت شده کلیک کنید تا معنی فارسی را ببینید. برای شنیدن صدا روی 🔊 کلیک کنید.
+        </div>
+
+        <div class="tips-box">
+            <strong>💡 نکته روان‌خوانی:</strong> کلمات <b>NEVER</b> و <b>BECAUSE</b> را با تأکید بخوانید. در کلمه <b>VEGETABLES</b> بخش <b>VEG</b> را قوی‌تر تلفظ کنید.
+        </div>
+    </div>
+
+    <!-- صفحه ۳۶ -->
+    <div class="page-card">
+        <div class="page-header">
+            <h2>📖 صفحه ۳۶ - Reading</h2>
+            <span class="page-number">Page 36</span>
+        </div>
+
+        <div class="reading-text">
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من هر شب ساعت ۹ به رختخواب می‌روم.">Every night, I go to bed at 9 o'clock.</span>
+                <button class="play-btn" data-say="Every night, I go to bed at nine o'clock." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من ۸ ساعت می‌خوابم.">I sleep for 8 hours.</span>
+                <button class="play-btn" data-say="I sleep for eight hours." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="خواب خوب برای سلامتی مهم است.">Good sleep is important for health.</span>
+                <button class="play-btn" data-say="Good sleep is important for health." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="در آخر هفته‌ها، من با خانواده‌ام به پارک می‌روم.">On weekends, I go to the park with my family.</span>
+                <button class="play-btn" data-say="On weekends, I go to the park with my family." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="ما آنجا پیاده‌روی می‌کنیم.">We walk there.</span>
+                <button class="play-btn" data-say="We walk there." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من از بودن با خانواده‌ام لذت می‌برم.">I enjoy being with my family.</span>
+                <button class="play-btn" data-say="I enjoy being with my family." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="من یک زندگی سالم دارم.">I have a healthy lifestyle.</span>
+                <button class="play-btn" data-say="I have a healthy lifestyle." title="پخش صدا">🔊</button>
+            </div>
+            <div class="sentence-row">
+                <span class="highlight" data-meaning="سلامتی مهم‌ترین چیز در زندگی است.">Health is the most important thing in life.</span>
+                <button class="play-btn" data-say="Health is the most important thing in life." title="پخش صدا">🔊</button>
+            </div>
+        </div>
+
+        <div class="meaning-box" id="meaning36">
+            👆 روی جمله‌های هایلایت شده کلیک کنید تا معنی فارسی را ببینید. برای شنیدن صدا روی 🔊 کلیک کنید.
+        </div>
+
+        <div class="tips-box">
+            <strong>💡 نکته روان‌خوانی:</strong> در کلمه <b>IMPORTANT</b> روی بخش <b>POR</b> تأکید کنید: im-<b>POR</b>-tant. در کلمه <b>LIFESTYLE</b> هر دو بخش <b>LIFE</b> و <b>STYLE</b> واضح تلفظ شوند.
+        </div>
+    </div>
+
+    <!-- بخش واژگان کلیدی -->
+    <div class="page-card">
+        <div class="page-header">
+            <h2>🔑 واژگان کلیدی درس</h2>
+            <span class="page-number">Vocabulary</span>
+        </div>
+
+        <p style="margin-bottom: 15px; color: #666;">روی هر کلمه کلیک کنید تا تلفظ آن را بشنوید:</p>
+
+        <div class="word-list" id="wordList">
+            <div class="word-chip" data-word="healthy" data-fa="سالم">
+                <span class="spk">🔊</span>
+                <span class="en">healthy</span>
+                <span class="fa">سالم</span>
+            </div>
+            <div class="word-chip" data-word="breakfast" data-fa="صبحانه">
+                <span class="spk">🔊</span>
+                <span class="en">breakfast</span>
+                <span class="fa">صبحانه</span>
+            </div>
+            <div class="word-chip" data-word="favorite" data-fa="مورد علاقه">
+                <span class="spk">🔊</span>
+                <span class="en">favorite</span>
+                <span class="fa">مورد علاقه</span>
+            </div>
+            <div class="word-chip" data-word="vegetables" data-fa="سبزیجات">
+                <span class="spk">🔊</span>
+                <span class="en">vegetables</span>
+                <span class="fa">سبزیجات</span>
+            </div>
+            <div class="word-chip" data-word="fast food" data-fa="فست‌فود">
+                <span class="spk">🔊</span>
+                <span class="en">fast food</span>
+                <span class="fa">فست‌فود</span>
+            </div>
+            <div class="word-chip" data-word="important" data-fa="مهم">
+                <span class="spk">🔊</span>
+                <span class="en">important</span>
+                <span class="fa">مهم</span>
+            </div>
+            <div class="word-chip" data-word="weekend" data-fa="آخر هفته">
+                <span class="spk">🔊</span>
+                <span class="en">weekend</span>
+                <span class="fa">آخر هفته</span>
+            </div>
+            <div class="word-chip" data-word="lifestyle" data-fa="سبک زندگی">
+                <span class="spk">🔊</span>
+                <span class="en">lifestyle</span>
+                <span class="fa">سبک زندگی</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        ساخته شده برای دانش‌آموزان پایه هشتم - درس ۴ | روان‌خوانی صفحات ۳۴، ۳۵، ۳۶
+    </footer>
+</div>
+
+<!-- صدای مخفی برای پشتیبانی از پخش -->
+<audio id="audioPlayer" preload="none" style="display:none;"></audio>
+
+<script>
+    // ============================================================
+    //  سیستم صوتی با دو روش: 1) Google TTS آنلاین  2) Web Speech API
+    // ============================================================
+
+    const audioPlayer = document.getElementById('audioPlayer');
+    const voiceStatus = document.getElementById('voiceStatus');
+
+    // بررسی دسترسی به اینترنت / سرویس صوتی
+    function checkVoiceSupport() {
+        const hasSpeech = 'speechSynthesis' in window;
+        const online = navigator.onLine;
+
+        if (online && hasSpeech) {
+            voiceStatus.className = 'voice-status ok';
+            voiceStatus.innerHTML = '✅ سیستم صوتی آماده است. روی 🔊 یا کلمات کلیک کنید.';
+        } else if (!online) {
+            voiceStatus.className = 'voice-status error';
+            voiceStatus.innerHTML = '⚠️ اتصال اینترنت برقرار نیست. صدا ممکن است پخش نشود.';
+        } else if (!hasSpeech) {
+            voiceStatus.className = 'voice-status error';
+            voiceStatus.innerHTML = '⚠️ مرورگر شما از تلفظ پشتیبانی نمی‌کند. از Chrome یا Edge استفاده کنید.';
+        }
+    }
+
+    checkVoiceSupport();
+    window.addEventListener('online', checkVoiceSupport);
+    window.addEventListener('offline', checkVoiceSupport);
+
+    // ------------------------------------------------------------
+    //  تابع اصلی تلفظ: ابتدا Google TTS آنلاین، سپس Web Speech پشتیبان
+    // ------------------------------------------------------------
+    function speak(text, buttonEl = null) {
+        if (!text) return;
+
+        // غیرفعال کردن دکمه در حین پخش
+        if (buttonEl) buttonEl.disabled = true;
+
+        // ---- روش ۱: Google Translate TTS (نیاز به اینترنت) ----
+        // این سرویس بدون کلید API کار می‌کند و فایل MP3 برمی‌گرداند
+        const encoded = encodeURIComponent(text);
+        const googleTTS = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=en&client=tw-ob`;
+
+        // تلاش برای پخش با Audio
+        let played = false;
+
+        audioPlayer.src = googleTTS;
+        audioPlayer.onplay = () => {
+            played = true;
+            if (buttonEl) {
+                buttonEl.classList.add('playing');
+                buttonEl.textContent = '⏸';
+            }
+        };
+        audioPlayer.onended = () => {
+            if (buttonEl) {
+                buttonEl.classList.remove('playing');
+                buttonEl.textContent = '🔊';
+                buttonEl.disabled = false;
+            }
+        };
+        audioPlayer.onerror = () => {
+            // اگر Google TTS کار نکرد → سراغ Web Speech برو
+            fallbackSpeak(text, buttonEl);
+        };
+
+        // شروع پخش
+        audioPlayer.play().then(() => {
+            // پخش موفق شروع شد
+        }).catch(err => {
+            // پخش خودکار مسدود شد یا خطا داد → Web Speech
+            console.warn('Google TTS failed:', err);
+            fallbackSpeak(text, buttonEl);
+        });
+
+        // اگر بعد از ۲ ثانیه هنوز پخش نشده، Web Speech را امتحان کن
+        setTimeout(() => {
+            if (!played && audioPlayer.paused) {
+                // ممکن است Google TTS در دسترس نباشد
+                // fallbackSpeak را فقط اگر هنوز دکمه غیرفعال است صدا بزن
+            }
+        }, 2000);
+    }
+
+    // ------------------------------------------------------------
+    //  روش پشتیبان: Web Speech API (آفلاین، بدون اینترنت)
+    // ------------------------------------------------------------
+    function fallbackSpeak(text, buttonEl = null) {
+        if (!('speechSynthesis' in window)) {
+            if (buttonEl) {
+                buttonEl.textContent = '❌';
+                buttonEl.title = 'مرورگر از تلفظ پشتیبانی نمی‌کند';
+                setTimeout(() => {
+                    buttonEl.textContent = '🔊';
+                    buttonEl.disabled = false;
+                }, 2000);
+            }
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+
+        // انتخاب صدای انگلیسی در صورت وجود
+        const voices = window.speechSynthesis.getVoices();
+        const englishVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google'))
+                          || voices.find(v => v.lang.startsWith('en'));
+        if (englishVoice) utterance.voice = englishVoice;
+
+        if (buttonEl) {
+            buttonEl.classList.add('playing');
+            buttonEl.textContent = '⏸';
+        }
+
+        utterance.onend = () => {
+            if (buttonEl) {
+                buttonEl.classList.remove('playing');
+                buttonEl.textContent = '🔊';
+                buttonEl.disabled = false;
+            }
+        };
+
+        utterance.onerror = (e) => {
+            console.warn('Web Speech error:', e);
+            if (buttonEl) {
+                buttonEl.textContent = '❌';
+                buttonEl.title = 'خطا در تلفظ';
+                setTimeout(() => {
+                    buttonEl.textContent = '🔊';
+                    buttonEl.disabled = false;
+                }, 2000);
+            }
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ------------------------------------------------------------
+    //  اتصال دکمه‌های پخش به جملات
+    // ------------------------------------------------------------
+    document.querySelectorAll('.play-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const text = this.getAttribute('data-say');
+            speak(text, this);
+        });
+    });
+
+    // ------------------------------------------------------------
+    //  نمایش معنی جملات با کلیک روی متن هایلایت
+    // ------------------------------------------------------------
+    const meaningBoxes = {
+        '34': document.getElementById('meaning34'),
+        '35': document.getElementById('meaning35'),
+        '36': document.getElementById('meaning36')
+    };
+
+    document.querySelectorAll('.highlight').forEach(el => {
+        el.addEventListener('click', function() {
+            const meaning = this.getAttribute('data-meaning');
+            const pageCard = this.closest('.page-card');
+            const pageNum = pageCard.querySelector('.page-number').textContent.replace('Page ', '').trim();
+            const box = meaningBoxes[pageNum];
+
+            if (box) {
+                box.innerHTML = `<strong>معنی:</strong> ${meaning}`;
+                box.style.background = '#d4edda';
+                box.style.borderRightColor = '#28a745';
+                box.style.color = '#155724';
+
+                clearTimeout(box._timer);
+                box._timer = setTimeout(() => {
+                    box.innerHTML = '👆 روی جمله‌های هایلایت شده کلیک کنید تا معنی فارسی را ببینید. برای شنیدن صدا روی 🔊 کلیک کنید.';
+                    box.style.background = '#e7f3ff';
+                    box.style.borderRightColor = '#2196f3';
+                    box.style.color = '#0d47a1';
+                }, 5000);
+            }
+        });
+    });
+
+    // ------------------------------------------------------------
+    //  تلفظ واژگان کلیدی
+    // ------------------------------------------------------------
+    document.querySelectorAll('.word-chip').forEach(chip => {
+        chip.addEventListener('click', function() {
+            const word = this.getAttribute('data-word');
+            speak(word, null);
+
+            // افکت بصری
+            this.style.background = '#d1c4e9';
+            this.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                this.style.background = '#f0e6ff';
+                this.style.transform = 'scale(1)';
+            }, 400);
+        });
+    });
+
+    // ------------------------------------------------------------
+    //  بارگذاری لیست صداهای Web Speech (برای مرورگرهایی که دیر لود می‌کنند)
+    // ------------------------------------------------------------
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => {
+            // فقط برای اطمینان از بارگذاری
+            window.speechSynthesis.getVoices();
+        };
+    }
+
+    // ------------------------------------------------------------
+    //  رفع مشکل پخش خودکار در برخی مرورگرها
+    //  با اولین کلیک کاربر، audio را "باز" می‌کنیم
+    // ------------------------------------------------------------
+    document.body.addEventListener('click', function unlockAudio() {
+        if (audioPlayer.paused) {
+            // یک فایل سایلنت کوچک پخش کن تا مرورگر اجازه پخش بدهد
+            audioPlayer.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+            audioPlayer.play().catch(() => {});
+        }
+        document.body.removeEventListener('click', unlockAudio);
+    }, { once: true });
+
+    console.log('📚 سایت درس ۴ زبان هشتم با سیستم صوتی دوگانه آماده است!');
+</script>
+
+</body>
+</html>
+</body>
+</html>
